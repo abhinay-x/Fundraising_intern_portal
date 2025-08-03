@@ -1,6 +1,6 @@
 # FundRaise Portal 🚀
 
-A modern, responsive fundraising platform built with React that helps interns and students raise funds for their projects. The platform features a comprehensive dashboard, leaderboard system, referral program, and rewards system to gamify the fundraising experience.
+A modern, responsive fundraising platform built with React frontend and Express.js backend that helps interns and students raise funds for their projects. The platform features a comprehensive dashboard, leaderboard system, referral program, and rewards system to gamify the fundraising experience.
 
 ## ✨ Features
 
@@ -37,11 +37,19 @@ A modern, responsive fundraising platform built with React that helps interns an
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, React Router, Context API
-- **Styling**: Tailwind CSS, Lucide React Icons
-- **Charts**: Recharts for data visualization
-- **State Management**: React Context with useReducer
-- **Build Tool**: Create React App
+### Frontend
+- **React 18** - Modern React with hooks and context
+- **React Router** - Client-side routing
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Beautiful icons
+- **Recharts** - Data visualization charts
+- **Context API** - State management
+
+### Backend
+- **Express.js** - Fast, unopinionated web framework
+- **CORS** - Cross-origin resource sharing
+- **Node.js** - JavaScript runtime
+- **JSON Data** - Static data storage
 
 ## 📋 Prerequisites
 
@@ -59,26 +67,44 @@ git clone https://github.com/yourusername/fundraising-portal.git
 cd fundraising-portal
 ```
 
-### 2. Install Dependencies
+### 2. Backend Setup
+
+First, set up the backend API:
 
 ```bash
+# Navigate to backend directory
+cd backend
+
+# Install dependencies
 npm install
-# or
-yarn install
+
+# Start the backend server
+npm run dev
 ```
 
-### 3. Start the Development Server
+The backend will start on `http://localhost:5000`
+
+### 3. Frontend Setup
+
+In a new terminal window, set up the frontend:
 
 ```bash
+# Navigate back to project root
+cd ..
+
+# Install frontend dependencies
+npm install
+
+# Start the frontend development server
 npm start
-# or
-yarn start
 ```
 
-The application will open in your browser at `http://localhost:3000`.
+The frontend will start on `http://localhost:3000`
 
 ### 4. Access the Application
 
+- **Frontend**: `http://localhost:3000`
+- **Backend API**: `http://localhost:5000`
 - **Default Login**: Use the mock login credentials
   - Email: `admin@test.com`
   - Password: `password`
@@ -87,59 +113,125 @@ The application will open in your browser at `http://localhost:3000`.
 
 ```
 fundraising/
-├── public/                 # Static assets
+├── backend/                # Backend API
+│   ├── data/              # JSON data files
+│   │   ├── intern.json    # Intern profile data
+│   │   ├── leaderboard.json # Leaderboard rankings
+│   │   ├── referrals.json # Referral data
+│   │   └── donations.json # Donation history
+│   ├── index.js           # Express server
+│   ├── package.json       # Backend dependencies
+│   └── README.md         # Backend documentation
+├── public/                # Static assets
 ├── src/
-│   ├── components/         # React components
-│   │   ├── Dashboard.js    # Main dashboard component
-│   │   ├── Leaderboard.js  # Leaderboard component
-│   │   ├── Referrals.js    # Referral program component
-│   │   ├── Rewards.js      # Rewards & achievements component
-│   │   ├── Login.js        # Authentication component
-│   │   └── Navbar.js       # Navigation component
-│   ├── context/            # React Context
-│   │   └── AppContext.js   # Global state management
-│   ├── utils/              # Utility functions
-│   │   └── api.js          # API service and mock data
-│   ├── App.js              # Main app component
-│   └── index.js            # Entry point
-├── package.json            # Dependencies and scripts
-└── README.md              # This file
+│   ├── components/        # React components
+│   │   ├── Dashboard.js   # Main dashboard component
+│   │   ├── Leaderboard.js # Leaderboard component
+│   │   ├── Referrals.js   # Referral program component
+│   │   ├── Rewards.js     # Rewards & achievements component
+│   │   ├── Login.js       # Authentication component
+│   │   └── Navbar.js      # Navigation component
+│   ├── context/           # React Context
+│   │   └── AppContext.js  # Global state management
+│   ├── utils/             # Utility functions
+│   │   └── api.js         # API service and backend integration
+│   ├── App.js             # Main app component
+│   └── index.js           # Entry point
+├── package.json           # Frontend dependencies and scripts
+└── README.md             # This file
+```
+
+## 🔌 API Endpoints
+
+The backend provides the following REST API endpoints:
+
+| Endpoint | Method | Description | Response |
+|----------|--------|-------------|----------|
+| `/` | GET | Health check | API status |
+| `/api/intern` | GET | Intern profile data | Name, code, donations, rewards |
+| `/api/leaderboard` | GET | Top performers | Ranked list of interns |
+| `/api/referrals` | GET | Referred friends | List of referrals |
+| `/api/donations` | GET | Donations chart data | Date-wise donations |
+
+### Example API Response
+
+```json
+{
+  "status": "success",
+  "data": {
+    "name": "Abhinay Chary",
+    "referralCode": "abhinay2025",
+    "totalDonations": 5000,
+    "donationGoal": 10000,
+    "rewardsUnlocked": ["Bronze Badge", "Silver Badge"],
+    "progressPercent": 50
+  }
+}
 ```
 
 ## 🎯 Key Components
 
-### Dashboard
+### Frontend Components
+
+#### Dashboard
 - Real-time fundraising statistics
 - Progress visualization
 - Donation trend charts
 - Goal tracking and badges
 
-### Leaderboard
+#### Leaderboard
 - Competitive rankings
 - Search and filter functionality
 - Achievement badges display
 - Progress indicators
 
-### Referrals
+#### Referrals
 - Referral code management
 - Earnings tracking
 - Status monitoring
 - Sharing tools
 
-### Rewards
+#### Rewards
 - Badge system
 - Achievement unlocks
 - Reward tiers
 - Progress tracking
 
+### Backend Features
+
+#### API Server
+- Express.js REST API
+- CORS enabled for frontend integration
+- JSON data storage
+- Error handling and validation
+
+#### Data Management
+- Static JSON data files
+- Structured data format
+- Easy to modify and extend
+- Version controlled data
+
 ## 🔧 Available Scripts
 
+### Frontend Scripts
 - `npm start` - Runs the app in development mode
 - `npm test` - Launches the test runner
 - `npm run build` - Builds the app for production
 - `npm run eject` - Ejects from Create React App (one-way operation)
 
+### Backend Scripts
+- `npm start` - Start the server in production mode
+- `npm run dev` - Start the server in development mode with auto-restart
+- `npm test` - Run tests (placeholder)
+
 ## 🌟 Features in Detail
+
+### Backend Integration
+The frontend seamlessly integrates with the backend API:
+- Real-time data fetching
+- Error handling and fallbacks
+- Loading states and user feedback
+- CORS-enabled communication
 
 ### Mock Data System
 The application uses a comprehensive mock data system that simulates real API responses, including:
@@ -162,6 +254,65 @@ Uses React Context with useReducer for:
 - Dark mode preferences
 - Loading states
 
+## 🚀 Testing the API
+
+### Using curl
+```bash
+# Health check
+curl http://localhost:5000/
+
+# Get intern data
+curl http://localhost:5000/api/intern
+
+# Get leaderboard
+curl http://localhost:5000/api/leaderboard
+
+# Get referrals
+curl http://localhost:5000/api/referrals
+
+# Get donations
+curl http://localhost:5000/api/donations
+```
+
+### Using browser
+- Health check: `http://localhost:5000/`
+- Intern data: `http://localhost:5000/api/intern`
+- Leaderboard: `http://localhost:5000/api/leaderboard`
+- Referrals: `http://localhost:5000/api/referrals`
+- Donations: `http://localhost:5000/api/donations`
+
+## 🛠️ Development
+
+### Environment Variables
+
+#### Frontend
+- `REACT_APP_API_URL` - Backend API URL (default: http://localhost:5000/api)
+
+#### Backend
+- `PORT` - Server port (default: 5000)
+
+### Development Workflow
+
+1. **Start Backend**: `cd backend && npm run dev`
+2. **Start Frontend**: `npm start` (in project root)
+3. **Access Application**: Open `http://localhost:3000`
+4. **API Testing**: Use the provided endpoints or browser
+
+## 🚀 Deployment
+
+### Frontend Deployment
+```bash
+npm run build
+```
+The build folder can be deployed to any static hosting service.
+
+### Backend Deployment
+```bash
+cd backend
+npm start
+```
+The backend can be deployed to any Node.js hosting platform.
+
 ## 🤝 Contributing
 
 1. Fork the repository
@@ -177,10 +328,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - Built with [Create React App](https://create-react-app.dev/)
+- Backend powered by [Express.js](https://expressjs.com/)
 - Styled with [Tailwind CSS](https://tailwindcss.com/)
 - Icons from [Lucide React](https://lucide.dev/)
 - Charts powered by [Recharts](https://recharts.org/)
 
 ---
 
-**Happy Fundraising! 🎉**
+**Ready to power your FundRaise Portal! 🎉**

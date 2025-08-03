@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
@@ -7,13 +7,10 @@ import Dashboard from './components/Dashboard';
 import Leaderboard from './components/Leaderboard';
 import Referrals from './components/Referrals';
 import Rewards from './components/Rewards';
+import ProtectedRoute from './components/ProtectedRoute';
+import AuthTest from './components/AuthTest';
+import Settings from './components/Settings';
 import './App.css';
-
-// Protected Route Component
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated } = useApp();
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
-};
 
 // Public Route Component (redirect if authenticated)
 const PublicRoute = ({ children }) => {
@@ -72,6 +69,22 @@ const AppLayout = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/auth-test"
+          element={
+            <ProtectedRoute>
+              <AuthTest />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Default redirect */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -81,28 +94,6 @@ const AppLayout = () => {
       </Routes>
     </div>
   );
-};
-
-// Auth Checker Component
-const AuthChecker = ({ children }) => {
-  const { login } = useApp();
-
-  useEffect(() => {
-    // Check if user is stored in localStorage on app start
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        const userData = JSON.parse(storedUser);
-        login(userData);
-      } catch (error) {
-        console.error('Error parsing stored user data:', error);
-        localStorage.removeItem('user');
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Remove login from dependencies to prevent infinite loop
-
-  return children;
 };
 
 // Error Boundary Component
@@ -165,11 +156,9 @@ function App() {
     <ErrorBoundary>
       <AppProvider>
         <Router>
-          <AuthChecker>
-            <React.Suspense fallback={<AppLoading />}>
-              <AppLayout />
-            </React.Suspense>
-          </AuthChecker>
+          <React.Suspense fallback={<AppLoading />}>
+            <AppLayout />
+          </React.Suspense>
         </Router>
       </AppProvider>
     </ErrorBoundary>

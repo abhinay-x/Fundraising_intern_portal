@@ -4,6 +4,7 @@ const AppContext = createContext();
 
 const initialState = {
   user: null,
+  token: null,
   isAuthenticated: false,
   darkMode: false,
   intern: null,
@@ -23,16 +24,22 @@ const appReducer = (state, action) => {
     case 'LOGIN_SUCCESS':
       return { 
         ...state, 
-        user: action.payload, 
+        user: action.payload.user, 
+        token: action.payload.token,
         isAuthenticated: true, 
-        loading: false 
+        loading: false,
+        error: null
       };
     case 'LOGOUT':
       return { 
         ...state, 
         user: null, 
+        token: null,
         isAuthenticated: false, 
-        intern: null 
+        intern: null,
+        leaderboard: [],
+        referrals: [],
+        donations: []
       };
     case 'TOGGLE_DARK_MODE':
       return { ...state, darkMode: !state.darkMode };
@@ -44,6 +51,8 @@ const appReducer = (state, action) => {
       return { ...state, referrals: action.payload };
     case 'SET_DONATIONS':
       return { ...state, donations: action.payload };
+    case 'CLEAR_ERROR':
+      return { ...state, error: null };
     default:
       return state;
   }
@@ -57,6 +66,27 @@ export const AppProvider = ({ children }) => {
     const savedDarkMode = localStorage.getItem('darkMode') === 'true';
     if (savedDarkMode !== state.darkMode) {
       dispatch({ type: 'TOGGLE_DARK_MODE' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Load user session from localStorage on app start
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
+    const savedToken = localStorage.getItem('token');
+    
+    if (savedUser && savedToken) {
+      try {
+        const user = JSON.parse(savedUser);
+        dispatch({ 
+          type: 'LOGIN_SUCCESS', 
+          payload: { user, token: savedToken } 
+        });
+      } catch (error) {
+        console.error('Error loading user session:', error);
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+      }
     }
   }, []);
 
@@ -72,13 +102,16 @@ export const AppProvider = ({ children }) => {
 
   // Actions
   const login = (userData) => {
-    dispatch({ type: 'LOGIN_SUCCESS', payload: userData });
-    localStorage.setItem('user', JSON.stringify(userData));
+    const { user, token } = userData;
+    dispatch({ type: 'LOGIN_SUCCESS', payload: { user, token } });
+    localStorage.setItem('user', JSON.stringify(user));
+    localStorage.setItem('token', token);
   };
 
   const logout = () => {
     dispatch({ type: 'LOGOUT' });
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
   };
 
   const toggleDarkMode = () => {
@@ -109,6 +142,10 @@ export const AppProvider = ({ children }) => {
     dispatch({ type: 'SET_ERROR', payload: error });
   };
 
+  const clearError = () => {
+    dispatch({ type: 'CLEAR_ERROR' });
+  };
+
   const value = {
     ...state,
     login,
@@ -119,7 +156,8 @@ export const AppProvider = ({ children }) => {
     setReferrals,
     setDonations,
     setLoading,
-    setError
+    setError,
+    clearError
   };
 
   return (

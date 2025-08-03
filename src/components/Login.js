@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { mockApiService } from '../utils/api';
+import { authService } from '../utils/auth';
 import { 
   Mail, 
   Lock, 
@@ -11,7 +11,9 @@ import {
   UserPlus,
   Sun,
   Moon,
-  Loader
+  Loader,
+  AlertCircle,
+  CheckCircle
 } from 'lucide-react';
 
 const Login = () => {
@@ -25,6 +27,7 @@ const Login = () => {
   });
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
   const { login, darkMode, toggleDarkMode, isAuthenticated } = useApp();
   const navigate = useNavigate();
@@ -32,9 +35,15 @@ const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard',{ replace: true });
+      navigate('/dashboard', { replace: true });
     }
   }, [isAuthenticated, navigate]);
+
+  // Clear errors when switching modes
+  useEffect(() => {
+    setFormErrors({});
+    setSuccessMessage('');
+  }, [isLogin]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -85,23 +94,32 @@ const Login = () => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
+    setFormErrors({});
+    setSuccessMessage('');
 
     try {
       if (isLogin) {
         // Login logic
-        const response = await mockApiService.login({
+        const response = await authService.login({
           email: formData.email,
           password: formData.password
         });
         
-        login(response.user);
+        login(response);
         navigate('/dashboard');
       } else {
-        // Signup logic (for demo, just redirect to login)
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
-        setIsLogin(true);
-        setFormData({ name: '', email: '', password: '', confirmPassword: '' });
-        alert('Account created successfully! Please login.');
+        // Registration logic
+        const response = await authService.register({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password
+        });
+        
+        login(response);
+        setSuccessMessage('Account created successfully! Redirecting to dashboard...');
+        setTimeout(() => {
+          navigate('/dashboard');
+        }, 2000);
       }
     } catch (error) {
       setFormErrors({ submit: error.message });
@@ -114,6 +132,7 @@ const Login = () => {
     setIsLogin(!isLogin);
     setFormData({ name: '', email: '', password: '', confirmPassword: '' });
     setFormErrors({});
+    setSuccessMessage('');
   };
 
   return (
@@ -148,13 +167,12 @@ const Login = () => {
           </p>
         </div>
 
-        {/* Demo credentials hint */}
-        {isLogin && (
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-            <div className="text-sm text-blue-800 dark:text-blue-200">
-              <p className="font-medium mb-1">Demo Credentials:</p>
-              <p>Email: admin@test.com</p>
-              <p>Password: password</p>
+        {/* Success message */}
+        {successMessage && (
+          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+            <div className="flex items-center text-sm text-green-800 dark:text-green-200">
+              <CheckCircle className="h-4 w-4 mr-2" />
+              {successMessage}
             </div>
           </div>
         )}
@@ -301,7 +319,10 @@ const Login = () => {
           {/* Submit error */}
           {formErrors.submit && (
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-              <p className="text-sm text-red-600 dark:text-red-400">{formErrors.submit}</p>
+              <div className="flex items-center text-sm text-red-600 dark:text-red-400">
+                <AlertCircle className="h-4 w-4 mr-2" />
+                {formErrors.submit}
+              </div>
             </div>
           )}
 

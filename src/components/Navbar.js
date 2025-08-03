@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import UserProfile from './UserProfile';
 import { 
   Sun, 
   Moon, 
@@ -9,22 +10,13 @@ import {
   Home, 
   Trophy, 
   Users, 
-  Gift, 
-  LogOut,
-  User
+  Gift
 } from 'lucide-react';
 
 const Navbar = () => {
-  const { darkMode, toggleDarkMode, user, logout } = useApp();
+  const { darkMode, toggleDarkMode, user } = useApp();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-    setIsMobileMenuOpen(false);
-  };
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -86,23 +78,9 @@ const Navbar = () => {
               {darkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
 
-            {/* User menu - Desktop */}
-            <div className="hidden md:flex items-center space-x-3">
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center">
-                  <User size={16} className="text-white" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  {user?.name || 'User'}
-                </span>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="flex items-center space-x-1 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors duration-200"
-              >
-                <LogOut size={16} />
-                <span>Logout</span>
-              </button>
+            {/* User Profile - Desktop */}
+            <div className="hidden md:block">
+              <UserProfile />
             </div>
 
             {/* Mobile menu button */}
@@ -120,21 +98,6 @@ const Navbar = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
             <div className="px-2 pt-2 pb-3 space-y-1">
-              {/* User info */}
-              <div className="flex items-center space-x-3 px-3 py-2 mb-2">
-                <div className="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center">
-                  <User size={20} className="text-white" />
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">
-                    {user?.name || 'User'}
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
-                    {user?.email}
-                  </div>
-                </div>
-              </div>
-
               {/* Navigation items */}
               {navItems.map(({ path, label, icon: Icon }) => (
                 <Link
@@ -152,14 +115,10 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {/* Logout button */}
-              <button
-                onClick={handleLogout}
-                className="flex items-center space-x-3 px-3 py-2 w-full text-left text-base font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors duration-200"
-              >
-                <LogOut size={20} />
-                <span>Logout</span>
-              </button>
+              {/* User Profile - Mobile */}
+              <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
+                <UserProfile />
+              </div>
             </div>
           </div>
         )}

@@ -14,9 +14,9 @@ const api = axios.create({
 // Request interceptor
 api.interceptors.request.use(
   (config) => {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    if (user.token) {
-      config.headers.Authorization = `Bearer ${user.token}`;
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
@@ -39,101 +39,100 @@ export const apiService = {
   signup: (userData) => api.post('/auth/signup', userData),
 
   // Intern Data
-  getInternData: (internId) => api.get(`/intern/${internId}`),
-  updateInternData: (internId, data) => api.put(`/intern/${internId}`, data),
+  getInternData: () => api.get('/intern'),
+  updateInternData: (data) => api.put('/intern', data),
 
   // Leaderboard
   getLeaderboard: () => api.get('/leaderboard'),
 
   // Referrals
-  getReferrals: (internId) => api.get(`/referrals/${internId}`),
-  addReferral: (internId, referralData) => api.post(`/referrals/${internId}`, referralData),
+  getReferrals: () => api.get('/referrals'),
+  addReferral: (referralData) => api.post('/referrals', referralData),
 
   // Donations
-  getDonations: (internId) => api.get(`/donations/${internId}`),
-  addDonation: (internId, donationData) => api.post(`/donations/${internId}`, donationData),
+  getDonations: () => api.get('/donations'),
+  addDonation: (donationData) => api.post('/donations', donationData),
 };
 
-// Dummy data for development (when backend is not available)
-export const dummyData = {
-  intern: {
-    id: 1,
-    name: "Rahul Sharma",
-    email: "rahul@example.com",
-    referralCode: "RAHUL2024",
-    totalDonations: 7500,
-    donationGoal: 10000,
-    joinedDate: "2024-01-15",
-    badge: "gold",
-    rank: 3
-  },
-  
-  leaderboard: [
-    { id: 1, name: "Priya Singh", donations: 12500, badge: "platinum", rank: 1 },
-    { id: 2, name: "Amit Kumar", donations: 9800, badge: "gold", rank: 2 },
-    { id: 3, name: "Rahul Sharma", donations: 7500, badge: "gold", rank: 3 },
-    { id: 4, name: "Sneha Patel", donations: 6200, badge: "silver", rank: 4 },
-    { id: 5, name: "Vikash Gupta", donations: 4500, badge: "silver", rank: 5 },
-    { id: 6, name: "Anita Roy", donations: 3200, badge: "bronze", rank: 6 },
-    { id: 7, name: "Rohit Verma", donations: 2800, badge: "bronze", rank: 7 },
-    { id: 8, name: "Kavya Mehta", donations: 1500, badge: "bronze", rank: 8 }
-  ],
-  
-  referrals: [
-    { id: 1, name: "Siddharth Jain", joinedDate: "2024-02-01", donations: 1200, status: "active" },
-    { id: 2, name: "Meera Gupta", joinedDate: "2024-02-15", donations: 800, status: "active" },
-    { id: 3, name: "Arjun Singh", joinedDate: "2024-03-01", donations: 500, status: "active" },
-    { id: 4, name: "Pooja Sharma", joinedDate: "2024-03-10", donations: 0, status: "pending" }
-  ],
-  
-  donations: [
-    { date: "2024-01-15", amount: 500 },
-    { date: "2024-01-22", amount: 800 },
-    { date: "2024-02-05", amount: 1200 },
-    { date: "2024-02-18", amount: 600 },
-    { date: "2024-03-02", amount: 900 },
-    { date: "2024-03-15", amount: 1100 },
-    { date: "2024-03-28", amount: 700 },
-    { date: "2024-04-10", amount: 1300 },
-    { date: "2024-04-22", amount: 400 }
-  ]
-};
-
-// Helper function to simulate API delay
-export const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-// Mock API calls (use when backend is not ready)
+// Mock API calls for development (when backend is not available)
 export const mockApiService = {
-  login: async (credentials) => {
-    await delay(1000);
-    if (credentials.email === "admin@test.com" && credentials.password === "password") {
-      return { 
-        user: { id: 1, name: "Test User", email: credentials.email }, 
-        token: "mock-jwt-token" 
+  getInternData: async () => {
+    try {
+      const response = await apiService.getInternData();
+      return response.data;
+    } catch (error) {
+      // Fallback to mock data if API fails
+      return {
+        name: "Abhinay Chary",
+        referralCode: "abhinay2025",
+        totalDonations: 5000,
+        donationGoal: 10000,
+        rewardsUnlocked: ["Bronze Badge", "Silver Badge"],
+        progressPercent: 50,
+        profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+        email: "abhinay.chary@example.com",
+        joinedDate: "2025-01-15",
+        department: "Fundraising",
+        currentStreak: 7,
+        totalReferrals: 3,
+        nextReward: "Gold Badge",
+        nextRewardTarget: 7500,
+        badge: "silver",
+        rank: 2,
+        referrals: 3
       };
     }
-    throw new Error("Invalid credentials");
-  },
-  
-  getInternData: async () => {
-    await delay(800);
-    return dummyData.intern;
   },
   
   getLeaderboard: async () => {
-    await delay(600);
-    return dummyData.leaderboard;
+    try {
+      const response = await apiService.getLeaderboard();
+      return response.data;
+    } catch (error) {
+      // Fallback to mock data if API fails
+      return [
+        { rank: 1, name: "Ravi Kumar", donations: 8000, badge: "Gold" },
+        { rank: 2, name: "Abhinay Chary", donations: 5000, badge: "Silver" },
+        { rank: 3, name: "Sneha Reddy", donations: 4000, badge: "Bronze" },
+        { rank: 4, name: "Arjun Singh", donations: 3500, badge: "Bronze" },
+        { rank: 5, name: "Priya Sharma", donations: 3200, badge: "Bronze" }
+      ];
+    }
   },
   
   getReferrals: async () => {
-    await delay(500);
-    return dummyData.referrals;
+    try {
+      const response = await apiService.getReferrals();
+      return response.data;
+    } catch (error) {
+      // Fallback to mock data if API fails
+      return [
+        { id: 1, name: "John Doe", status: "active", donationsRaised: 1200 },
+        { id: 2, name: "Jane Smith", status: "active", donationsRaised: 850 },
+        { id: 3, name: "Michael Rao", status: "active", donationsRaised: 2100 },
+        { id: 4, name: "Sarah Wilson", status: "pending", donationsRaised: 0 }
+      ];
+    }
   },
   
   getDonations: async () => {
-    await delay(400);
-    return dummyData.donations;
+    try {
+      const response = await apiService.getDonations();
+      return response.data;
+    } catch (error) {
+      // Fallback to mock data if API fails
+      return [
+        { date: "2025-07-20", amount: 500, donors: 2 },
+        { date: "2025-07-21", amount: 750, donors: 3 },
+        { date: "2025-07-22", amount: 1200, donors: 4 },
+        { date: "2025-07-23", amount: 900, donors: 3 },
+        { date: "2025-07-24", amount: 1500, donors: 6 }
+      ];
+    }
   }
 };
+
+// Utility function for API delays (for demo purposes)
+export const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 export default api;
