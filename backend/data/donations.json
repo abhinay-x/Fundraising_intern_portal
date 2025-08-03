@@ -1,0 +1,92 @@
+[
+  {
+    "date": "2025-07-20",
+    "amount": 500,
+    "donors": 2,
+    "campaigns": ["Education Drive", "Healthcare Support"]
+  },
+  {
+    "date": "2025-07-21",
+    "amount": 750,
+    "donors": 3,
+    "campaigns": ["Education Drive", "Clean Water Initiative"]
+  },
+  {
+    "date": "2025-07-22",
+    "amount": 1200,
+    "donors": 4,
+    "campaigns": ["Healthcare Support", "Food Security"]
+  },
+  {
+    "date": "2025-07-23",
+    "amount": 900,
+    "donors": 3,
+    "campaigns": ["Education Drive", "Environmental Protection"]
+  },
+  {
+    "date": "2025-07-24",
+    "amount": 1500,
+    "donors": 6,
+    "campaigns": ["Healthcare Support", "Clean Water Initiative", "Food Security"]
+  },
+  {
+    "date": "2025-07-25",
+    "amount": 1000,
+    "donors": 4,
+    "campaigns": ["Education Drive", "Healthcare Support"]
+  },
+  {
+    "date": "2025-07-26",
+    "amount": 2000,
+    "donors": 8,
+    "campaigns": ["Clean Water Initiative", "Food Security", "Environmental Protection"]
+  },
+  {
+    "date": "2025-07-27",
+    "amount": 1800,
+    "donors": 7,
+    "campaigns": ["Healthcare Support", "Education Drive"]
+  },
+  {
+    "date": "2025-07-28",
+    "amount": 2200,
+    "donors": 9,
+    "campaigns": ["Food Security", "Clean Water Initiative", "Healthcare Support"]
+  },
+  {
+    "date": "2025-07-29",
+    "amount": 1600,
+    "donors": 6,
+    "campaigns": ["Education Drive", "Environmental Protection"]
+  },
+  {
+    "date": "2025-07-30",
+    "amount": 2500,
+    "donors": 10,
+    "campaigns": ["Healthcare Support", "Clean Water Initiative", "Food Security", "Education Drive"]
+  },
+  {
+    "date": "2025-07-31",
+    "amount": 1900,
+    "donors": 7,
+    "campaigns": ["Environmental Protection", "Healthcare Support"]
+  },
+  {
+    "date": "2025-08-01",
+    "amount": 2800,
+    "donors": 12,
+    "campaigns": ["Education Drive", "Clean Water Initiative", "Food Security"]
+  },
+  {
+    "date": "2025-08-02",
+    "amount": 2100,
+    "donors": 8,
+    "campaigns": ["Healthcare Support", "Environmental Protection"]
+  },
+  {
+    "date": "2025-08-03",
+    "amount": 3200,
+    "donors": 15,
+    "campaigns": ["Food Security", "Education Drive", "Clean Water Initiative", "Healthcare Support"]
+  }
+] 

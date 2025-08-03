@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "joinedOn": "2025-07-30",
+    "status": "active",
+    "donationsRaised": 1200,
+    "profileImage": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    "id": 2,
+    "name": "Jane Smith",
+    "email": "jane.smith@example.com",
+    "joinedOn": "2025-07-29",
+    "status": "active",
+    "donationsRaised": 850,
+    "profileImage": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    "id": 3,
+    "name": "Michael Rao",
+    "email": "michael.rao@example.com",
+    "joinedOn": "2025-07-28",
+    "status": "active",
+    "donationsRaised": 2100,
+    "profileImage": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    "id": 4,
+    "name": "Sarah Wilson",
+    "email": "sarah.wilson@example.com",
+    "joinedOn": "2025-07-25",
+    "status": "pending",
+    "donationsRaised": 0,
+    "profileImage": "https://images.unsplash.com/photo-1494790108755-2616b612b789?w=150&h=150&fit=crop&crop=face"
+  }
+] 

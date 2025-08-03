@@ -1,0 +1,19 @@
+{
+  "name": "Abhinay Chary",
+  "referralCode": "abhinay2025",
+  "totalDonations": 5000,
+  "donationGoal": 10000,
+  "rewardsUnlocked": ["Bronze Badge", "Silver Badge"],
+  "progressPercent": 50,
+  "profileImage": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+  "email": "abhinay.chary@example.com",
+  "joinedDate": "2025-01-15",
+  "department": "Fundraising",
+  "currentStreak": 7,
+  "totalReferrals": 3,
+  "nextReward": "Gold Badge",
+  "nextRewardTarget": 7500,
+  "badge": "silver",
+  "rank": 2,
+  "referrals": 3
+} 
